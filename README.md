@@ -868,7 +868,7 @@ The format of the version string is as follows:
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -891,7 +891,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [outputs](#outputs) for a list of all available outputs.
+See [outputs](#outputs-) for a list of all available outputs.
 
 </details>
 
@@ -911,7 +911,7 @@ See [outputs](#outputs) for a list of all available outputs.
 ...
 ```
 
-See [outputs](#outputs) for a list of all available outputs.
+See [outputs](#outputs-) for a list of all available outputs.
 
 </details>
 
@@ -974,7 +974,7 @@ See [outputs](#outputs) for a list of all available outputs.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1025,7 +1025,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [outputs](#outputs) for a list of all available outputs.
+See [outputs](#outputs-) for a list of all available outputs.
 
 </details>
 
@@ -1042,7 +1042,7 @@ See [outputs](#outputs) for a list of all available outputs.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1062,7 +1062,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1080,7 +1080,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1097,7 +1097,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1147,7 +1147,7 @@ jobs:
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1178,7 +1178,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1202,7 +1202,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1270,7 +1270,7 @@ See [inputs](#inputs) for more information.
 > This setting overrides the commit sha used by setting `since_last_remote_commit` to true.
 > It is recommended to use either solution that works for your use case.
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1287,7 +1287,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1304,7 +1304,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
@@ -1327,7 +1327,7 @@ See [inputs](#inputs) for more information.
 ...
 ```
 
-See [inputs](#inputs) for more information.
+See [inputs](#inputs-️) for more information.
 
 </details>
 
