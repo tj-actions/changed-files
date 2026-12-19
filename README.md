@@ -805,6 +805,18 @@ Support this project with a :star:
 
 <!-- AUTO-DOC-OUTPUT:END -->
 
+### Changed lines without a checkout
+
+In REST API mode, the `changed_line_ranges` step output is a JSON preview of edits in the matched files. For example, a renamed file with a replacement near the top might produce
+
+```json
+{"truncated":false,"files":[{"path":"src/new.ts","previousPath":"src/old.ts","added":[[3,4]],"removed":[[3,3]],"complete":true}]}
+```
+
+Use `added` to scope new diagnostics to the head revision. Use `removed` for the base revision. Ranges are inclusive and one-based. File patterns and YAML output prefixes still apply. These are GitHub paths, independent of directory or separator formatting. Pass the JSON through a step environment variable and parse it as data, since paths can contain arbitrary characters.
+
+The preview stops at about 32,000 characters and 256 ranges per file. If `truncated` is true, a file is absent, or its `complete` flag is false, fall back to checking the whole file. GitHub can omit patches or supply only part of a diff. The output does not include source text and is absent in local Git mode.
+
 ## Versioning 🏷️
 
 This GitHub Action follows the principles of [Semantic Versioning](https://semver.org) for versioning releases.

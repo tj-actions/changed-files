@@ -7,6 +7,7 @@ import {
   getChangeTypeFiles
 } from './changedFiles'
 import {Inputs} from './inputs'
+import {changedLineRanges, FilePatches} from './lineRanges'
 import {getOutputKey, setArrayOutput, setOutput, exists} from './utils'
 
 const getArrayFromPaths = (
@@ -19,6 +20,7 @@ const getArrayFromPaths = (
 export const setOutputsAndGetModifiedAndChangedFilesStatus = async ({
   allDiffFiles,
   allFilteredDiffFiles,
+  patches,
   inputs,
   filePatterns = [],
   outputPrefix = '',
@@ -26,11 +28,18 @@ export const setOutputsAndGetModifiedAndChangedFilesStatus = async ({
 }: {
   allDiffFiles: ChangedFiles
   allFilteredDiffFiles: ChangedFiles
+  patches?: FilePatches
   inputs: Inputs
   filePatterns?: string[]
   outputPrefix?: string
   workingDirectory?: string
 }): Promise<{anyModified: boolean; anyChanged: boolean}> => {
+  if (patches) {
+    core.setOutput(
+      getOutputKey('changed_line_ranges', outputPrefix),
+      changedLineRanges(Object.values(allFilteredDiffFiles).flat(), patches)
+    )
+  }
   const addedFiles = await getChangeTypeFiles({
     inputs,
     changedFiles: allFilteredDiffFiles,
