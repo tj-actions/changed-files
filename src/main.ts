@@ -17,6 +17,7 @@ import {
 } from './commitSha'
 import {Env, getEnv} from './env'
 import {getInputs, Inputs} from './inputs'
+import type {FilePatches} from './lineRanges'
 import {
   getFilePatterns,
   getRecoverFilePatterns,
@@ -271,13 +272,16 @@ const getChangedFilesFromRESTAPI = async ({
   filePatterns: string[]
   yamlFilePatterns: Record<string, string[]>
 }): Promise<void> => {
+  const patches: FilePatches = new Map()
   const allDiffFiles = await getChangedFilesFromGithubAPI({
+    patches,
     inputs
   })
   core.debug(`All diff files: ${JSON.stringify(allDiffFiles)}`)
   core.info('All Done!')
 
   await processChangedFiles({
+    patches,
     filePatterns,
     allDiffFiles,
     inputs,

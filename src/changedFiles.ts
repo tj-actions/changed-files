@@ -8,6 +8,7 @@ import * as path from 'path'
 import {setOutputsAndGetModifiedAndChangedFilesStatus} from './changedFilesOutput'
 import {DiffResult} from './commitSha'
 import {Inputs} from './inputs'
+import type {FilePatches} from './lineRanges'
 import {
   canDiffCommits,
   getAllChangedFiles,
@@ -28,12 +29,14 @@ export const processChangedFiles = async ({
   allDiffFiles,
   inputs,
   yamlFilePatterns,
+  patches,
   workingDirectory
 }: {
   filePatterns: string[]
   allDiffFiles: ChangedFiles
   inputs: Inputs
   yamlFilePatterns: Record<string, string[]>
+  patches?: FilePatches
   workingDirectory?: string
 }): Promise<void> => {
   if (filePatterns.length > 0) {
@@ -46,6 +49,7 @@ export const processChangedFiles = async ({
       `All filtered diff files: ${JSON.stringify(allFilteredDiffFiles)}`
     )
     await setOutputsAndGetModifiedAndChangedFilesStatus({
+      patches,
       allDiffFiles,
       allFilteredDiffFiles,
       inputs,
@@ -73,6 +77,7 @@ export const processChangedFiles = async ({
       )
       const {anyChanged, anyModified} =
         await setOutputsAndGetModifiedAndChangedFilesStatus({
+          patches,
           allDiffFiles,
           allFilteredDiffFiles,
           inputs,
@@ -107,6 +112,7 @@ export const processChangedFiles = async ({
   if (filePatterns.length === 0 && Object.keys(yamlFilePatterns).length === 0) {
     core.startGroup('changed-files-all')
     await setOutputsAndGetModifiedAndChangedFilesStatus({
+      patches,
       allDiffFiles,
       allFilteredDiffFiles: allDiffFiles,
       inputs,
@@ -623,9 +629,11 @@ const getApiEndpointOptions = (octokit: any): any | null => {
 }
 
 export const getChangedFilesFromGithubAPI = async ({
-  inputs
+  inputs,
+  patches
 }: {
   inputs: Inputs
+  patches?: FilePatches
 }): Promise<ChangedFiles> => {
   const octokit = github.getOctokit(inputs.token, {
     baseUrl: inputs.apiUrl
@@ -671,6 +679,7 @@ export const getChangedFilesFromGithubAPI = async ({
   }
 
   for await (const item of paginatedResponse) {
+    patches?.set(item.filename, item)
     const changeType: ChangeTypeEnum =
       statusMap[item.status] || ChangeTypeEnum.Unknown
 

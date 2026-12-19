@@ -254,6 +254,8 @@ inputs:
 
 
 outputs:
+  changed_line_ranges:
+    description: "REST API only. JSON preview of added and removed line ranges for matched files. Check truncated and each file's complete flag before filtering diagnostics."
   added_files:
     description: "Returns only files that are Added (A)."
   added_files_count:
